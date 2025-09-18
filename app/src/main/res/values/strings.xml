@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Tienda Emprendedor</string>
+
+    <!-- CLIENTES -->
+    <string name="cliente">Cliente</string>
+    <string name="listar_cliente">Listar Clientes</string>
+    <string name="buscar_cliente">Buscar Cliente</string>
+    <string name="nombre_cliente">nombre:</string>
+    <string name="ci_cliente">CI:</string>
+    <string name="telefono_cliente">telefono:</string>
+    <string name="email_cliente">email:</string>
+
+    <string name="guardar">Guardar</string>
+    <string name="actualizar">Actualizar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="listar">Listar</string>
 </resources>
