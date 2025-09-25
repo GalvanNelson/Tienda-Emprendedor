@@ -32,6 +32,15 @@ public class NCliente {
         return dCliente.modificarCliente(cliente);
     }
 
+    public boolean eliminarCliente(int idCliente) {
+        // Aquí se pueden agregar validaciones de negocio antes de eliminar
+        if (idCliente <= 0) {
+            // Lógica de validación
+            return false;
+        }
+        return dCliente.eliminarCliente(idCliente);
+    }
+
     public List<Cliente> listarClientes() {
         return dCliente.listarClientes();
     }

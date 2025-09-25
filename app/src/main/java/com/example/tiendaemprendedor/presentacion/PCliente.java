@@ -68,8 +68,7 @@ public class PCliente extends AppCompatActivity implements ClienteAdapter.OnClie
         });
 
         btnEliminarCliente.setOnClickListener(view -> {
-            // Lógica para actualizar cliente
-            Toast.makeText(this, "Funcionalidad de eliminar cliente no implementada", Toast.LENGTH_SHORT).show();
+            eliminarCliente();
         });
     }
 
@@ -146,6 +145,26 @@ public class PCliente extends AppCompatActivity implements ClienteAdapter.OnClie
             listarClientes(); // Actualiza la lista después de la actualización
         } else {
             Toast.makeText(this, "Error al actualizar el cliente", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public void eliminarCliente() {
+        if (clienteSeleccionadoId == -1) {
+            Toast.makeText(this, "Seleccione un cliente para eliminar", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        boolean exito = nCliente.eliminarCliente(clienteSeleccionadoId);
+        if (exito) {
+            Toast.makeText(this, "Cliente eliminado exitosamente", Toast.LENGTH_SHORT).show();
+            edtNombreCliente.setText("");
+            edtTelefonoCliente.setText("");
+            edtEmailCliente.setText("");
+            edtDireccionCliente.setText("");
+            clienteSeleccionadoId = -1; // Reiniciar el id seleccionado
+            listarClientes(); // Actualiza la lista después de la eliminación
+        } else {
+            Toast.makeText(this, "Error al eliminar el cliente", Toast.LENGTH_SHORT).show();
         }
     }
 

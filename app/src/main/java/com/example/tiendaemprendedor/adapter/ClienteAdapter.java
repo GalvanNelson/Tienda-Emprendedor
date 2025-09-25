@@ -51,12 +51,6 @@ public class ClienteAdapter extends RecyclerView.Adapter<ClienteAdapter.ClienteV
                 }
             }
         });
-        holder.btnEliminar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                android.widget.Toast.makeText(v.getContext(), "Eliminar presionado", android.widget.Toast.LENGTH_SHORT).show();
-            }
-        });
     }
 
     @Override
@@ -73,7 +67,6 @@ public class ClienteAdapter extends RecyclerView.Adapter<ClienteAdapter.ClienteV
             codigo = itemView.findViewById(R.id.tvCodigo);
             nombre = itemView.findViewById(R.id.tvNombre);
             btnEditar = itemView.findViewById(R.id.btnEditar); // Inicializar btnEditar
-            btnEliminar = itemView.findViewById(R.id.btnEliminar); // Inicializar btnEliminar
         }
     }
 }

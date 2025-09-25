@@ -55,6 +55,17 @@ public class DCliente {
         return rowsAffected > 0; // Retorna true si la actualización fue exitosa
     }
 
+    public boolean eliminarCliente(int idCliente) {
+        database = dbHelper.getWritableDatabase();
+        int rowsAffected = database.delete(
+            DatabaseHelper.TABLA_CLIENTES,
+            DatabaseHelper.COLUMNA_CI + " = ?",
+            new String[]{ String.valueOf(idCliente) }
+        );
+        database.close();
+        return rowsAffected > 0; // Retorna true si la eliminación fue exitosa
+    }
+
     public List<Cliente> listarClientes() {
         List<Cliente> clientes = new ArrayList<>();
         database = dbHelper.getReadableDatabase();
