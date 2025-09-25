@@ -60,7 +60,7 @@ public class ClienteAdapter extends RecyclerView.Adapter<ClienteAdapter.ClienteV
 
     public static class ClienteViewHolder extends RecyclerView.ViewHolder {
         TextView nombre, codigo;
-        ImageButton btnEditar, btnEliminar;
+        ImageButton btnEditar;
 
         public ClienteViewHolder(View itemView) {
             super(itemView);

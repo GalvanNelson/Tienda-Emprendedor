@@ -13,6 +13,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COLUMNA_TELEFONO = "telefono";
     public static final String COLUMNA_EMAIL = "email";
     public static final String COLUMNA_DIRECCION = "direccion";
+    public static final String TABLA_CATEGORIA = "categoria";
+    public static final String COLUMNA_ID_CATEGORIA = "idCategoria";
+    public static final String COLUMNA_NOMBRE_CATEGORIA = "nombreCategoria";
+    public static final String COLUMNA_DESCRIPCION = "descripcion";
 
     @Override
     public void onCreate(SQLiteDatabase db) {
@@ -22,7 +26,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COLUMNA_TELEFONO + " TEXT,"
                 + COLUMNA_EMAIL + " TEXT,"
                 + COLUMNA_DIRECCION + " TEXT" + ")";
+
+        String CREATE_CATEGORIA_TABLE = "CREATE TABLE " + TABLA_CATEGORIA + "("
+                + COLUMNA_ID_CATEGORIA + " INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + COLUMNA_NOMBRE_CATEGORIA + " TEXT,"
+                + COLUMNA_DESCRIPCION + " TEXT" + ")";
+
         db.execSQL(CREATE_CLIENTES_TABLE);
+        db.execSQL(CREATE_CATEGORIA_TABLE);
     }
 
     public DatabaseHelper(Context context) {
@@ -32,6 +43,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLA_CLIENTES);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLA_CATEGORIA);
         onCreate(db);
     }
 }

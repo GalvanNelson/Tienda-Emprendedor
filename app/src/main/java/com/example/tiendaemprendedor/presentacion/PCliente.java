@@ -27,7 +27,6 @@ public class PCliente extends AppCompatActivity implements ClienteAdapter.OnClie
     private int clienteSeleccionadoId = -1; // Guardar el id del cliente seleccionado
     private Button btnGuardarCliente, btnactualizarCliente, btnEliminarCliente;
     private EditText edtNombreCliente, edtTelefonoCliente, edtEmailCliente, edtDireccionCliente;
-    private ListView lvClientes;
     private RecyclerView rvListaClientes;
     private NCliente nCliente;
 
