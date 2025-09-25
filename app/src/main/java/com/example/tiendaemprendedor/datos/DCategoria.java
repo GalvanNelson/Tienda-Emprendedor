@@ -24,7 +24,7 @@ public class DCategoria {
         values.put("nombreCategoria", nombreCategoria); // Asegúrate de que la columna "nombre" exista en tu tabla
         values.put("descripcion", descripcion); // Asegúrate de que la columna "descripcion" exista en tu tabla
 
-        long result = database.insert("categoria", null, values);
+        long result = database.insert("categorias", null, values);
         database.close();
 
         return result != -1; // Retorna true si la inserción fue exitosa
@@ -36,7 +36,7 @@ public class DCategoria {
         values.put("nombreCategoria", nombreCategoria);
         values.put("descripcion", descripcion);
 
-        int rowsAffected = database.update("categoria", values, "idCategoria = ?", new String[]{String.valueOf(idCategoria)});
+        int rowsAffected = database.update("categorias", values, "idCategoria = ?", new String[]{String.valueOf(idCategoria)});
         database.close();
 
         return rowsAffected > 0; // Retorna true si se actualizó al menos una fila
@@ -44,7 +44,7 @@ public class DCategoria {
 
     public boolean eliminarCategoria(int idCategoria) {
         database = dbHelper.getWritableDatabase();
-        int rowsDeleted = database.delete("categoria", "idCategoria = ?", new String[]{String.valueOf(idCategoria)});
+        int rowsDeleted = database.delete("categorias", "idCategoria = ?", new String[]{String.valueOf(idCategoria)});
         database.close();
         return rowsDeleted > 0; // Retorna true si se eliminó al menos una fila
     }
@@ -52,7 +52,7 @@ public class DCategoria {
     public ArrayList<HashMap<String, String>> listarCategorias() {
         ArrayList<HashMap<String, String>> lista = new ArrayList<>();
         database = dbHelper.getReadableDatabase();
-        Cursor cursor = database.rawQuery("SELECT * FROM categoria", null);
+        Cursor cursor = database.rawQuery("SELECT * FROM categorias", null);
 
         if (cursor.moveToFirst()) {
             do {
