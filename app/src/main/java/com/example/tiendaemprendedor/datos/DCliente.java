@@ -36,6 +36,25 @@ public class DCliente {
         return result != -1; // Retorna true si la inserción fue exitosa
     }
 
+    public boolean modificarCliente(Cliente cliente) {
+        database = dbHelper.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(DatabaseHelper.COLUMNA_NOMBRE, cliente.getNombre());
+        values.put(DatabaseHelper.COLUMNA_TELEFONO, cliente.getTelefono());
+        values.put(DatabaseHelper.COLUMNA_EMAIL, cliente.getEmail());
+        values.put(DatabaseHelper.COLUMNA_DIRECCION, cliente.getDireccion());
+
+        int rowsAffected = database.update(
+            DatabaseHelper.TABLA_CLIENTES,
+            values,
+            DatabaseHelper.COLUMNA_CI + " = ?",
+            new String[]{ String.valueOf(cliente.getIdCliente()) }
+        );
+
+        database.close();
+        return rowsAffected > 0; // Retorna true si la actualización fue exitosa
+    }
+
     public List<Cliente> listarClientes() {
         List<Cliente> clientes = new ArrayList<>();
         database = dbHelper.getReadableDatabase();

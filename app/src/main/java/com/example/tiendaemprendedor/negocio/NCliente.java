@@ -23,6 +23,15 @@ public class NCliente {
         return dCliente.registrarCliente(cliente);
     }
 
+    public boolean actualizarCliente(Cliente cliente) {
+        // Aquí se pueden agregar validaciones de negocio antes de actualizar
+        if (cliente.getIdCliente() <= 0) {
+            // Lógica de validación
+            return false;
+        }
+        return dCliente.modificarCliente(cliente);
+    }
+
     public List<Cliente> listarClientes() {
         return dCliente.listarClientes();
     }

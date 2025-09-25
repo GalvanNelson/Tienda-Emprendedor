@@ -1,7 +1,6 @@
 package com.example.tiendaemprendedor.presentacion;
 
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
@@ -12,19 +11,24 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.tiendaemprendedor.R;
+import com.example.tiendaemprendedor.adapter.ClienteAdapter;
 import com.example.tiendaemprendedor.models.Cliente;
 import com.example.tiendaemprendedor.negocio.NCliente;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class PCliente extends AppCompatActivity {
+public class PCliente extends AppCompatActivity implements ClienteAdapter.OnClienteEditListener {
 
+    private int clienteSeleccionadoId = -1; // Guardar el id del cliente seleccionado
     private Button btnGuardarCliente, btnactualizarCliente, btnEliminarCliente;
     private EditText edtNombreCliente, edtTelefonoCliente, edtEmailCliente, edtDireccionCliente;
     private ListView lvClientes;
+    private RecyclerView rvListaClientes;
     private NCliente nCliente;
 
     @Override
@@ -41,7 +45,10 @@ public class PCliente extends AppCompatActivity {
         edtTelefonoCliente = findViewById(R.id.edtTelefonoCliente);
         edtEmailCliente = findViewById(R.id.edtEmailCliente);
         edtDireccionCliente = findViewById(R.id.edtDireccionCliente);
+        rvListaClientes = findViewById(R.id.rvListaClientes);
         nCliente = new NCliente(this);
+        //muestra la lista de clientes cuando se habre la pantalla de clientes
+        listarClientes();
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -49,11 +56,20 @@ public class PCliente extends AppCompatActivity {
             return insets;
         });
 
-        listarClientes();
-
+        //guarda el cliente y actualiza la lista
         btnGuardarCliente.setOnClickListener(view -> {
             guardarCliente();
             listarClientes();
+        });
+
+        btnactualizarCliente.setOnClickListener(view -> {
+            // Lógica para actualizar cliente
+            actualizarCliente();
+        });
+
+        btnEliminarCliente.setOnClickListener(view -> {
+            // Lógica para actualizar cliente
+            Toast.makeText(this, "Funcionalidad de eliminar cliente no implementada", Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -86,24 +102,57 @@ public class PCliente extends AppCompatActivity {
         }
     }
 
-    public void listarClientes() {
-        lvClientes = findViewById(R.id.lvListaClientes);
-        nCliente = new NCliente(this);
-        List<Cliente> clientes = nCliente.listarClientes();
+    // carga los datos del cliente seleccionado en los campos de texto para su edición
+    @Override
+    public void onClienteEdit(Cliente cliente) {
+        clienteSeleccionadoId = cliente.getIdCliente(); // Guardar el id seleccionado
+        edtNombreCliente.setText(cliente.getNombre());
+        edtTelefonoCliente.setText(cliente.getTelefono());
+        edtEmailCliente.setText(cliente.getEmail());
+        edtDireccionCliente.setText(cliente.getDireccion());
+    }
 
-        // Crear una lista de Strings con el formato "Código - Nombre"
-        List<String> clientesString = new ArrayList<>();
+    public void actualizarCliente() {
+        String nombre = edtNombreCliente.getText().toString();
+        String telefono = edtTelefonoCliente.getText().toString();
+        String email = edtEmailCliente.getText().toString();
+        String direccion = edtDireccionCliente.getText().toString();
 
-        for (Cliente cliente : clientes) {
-            clientesString.add(cliente.getIdCliente() + " - " + cliente.getNombre());
+        if (nombre.isEmpty() || telefono.isEmpty() || email.isEmpty() || direccion.isEmpty()) {
+            Toast.makeText(this, "Por favor, complete todos los campos", Toast.LENGTH_SHORT).show();
+            return;
         }
 
-        // Convertir la lista de Clientes a una lista de Strings para el ArrayAdapter
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1, // Layout predefinido para cada ítem
-                clientesString);
+        if (clienteSeleccionadoId == -1) {
+            Toast.makeText(this, "Seleccione un cliente para actualizar", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        lvClientes.setAdapter(adapter);
+        Cliente cliente = new Cliente();
+        cliente.setIdCliente(clienteSeleccionadoId); // Usar el id guardado
+        cliente.setNombre(nombre);
+        cliente.setTelefono(telefono);
+        cliente.setEmail(email);
+        cliente.setDireccion(direccion);
+
+        boolean exito = nCliente.actualizarCliente(cliente);
+        if (exito) {
+            Toast.makeText(this, "Cliente actualizado exitosamente", Toast.LENGTH_SHORT).show();
+            edtNombreCliente.setText("");
+            edtTelefonoCliente.setText("");
+            edtEmailCliente.setText("");
+            edtDireccionCliente.setText("");
+            clienteSeleccionadoId = -1; // Reiniciar el id seleccionado
+            listarClientes(); // Actualiza la lista después de la actualización
+        } else {
+            Toast.makeText(this, "Error al actualizar el cliente", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    //lista los clientes en el RecyclerView
+    public void listarClientes() {
+        ClienteAdapter adapter = new ClienteAdapter(nCliente.listarClientes(), this);
+        rvListaClientes.setLayoutManager(new LinearLayoutManager(this));
+        rvListaClientes.setAdapter(adapter);
     }
 }

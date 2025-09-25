@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final int DATABASE_VERSION = 1;
-    private static final String DATABASE_NAME = "TiendaEmprendedor.DB";
+    private static final String DATABASE_NAME = "TiendaEmprendedor.db";
     public static final String TABLA_CLIENTES = "clientes";
     public static final String COLUMNA_CI = "ci";
     public static final String COLUMNA_NOMBRE = "nombre";
