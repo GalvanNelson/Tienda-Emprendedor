@@ -47,7 +47,7 @@ public class DCliente {
         int rowsAffected = database.update(
             DatabaseHelper.TABLA_CLIENTES,
             values,
-            DatabaseHelper.COLUMNA_CI + " = ?",
+            DatabaseHelper.COLUMNA_ID_CLIENTE + " = ?",
             new String[]{ String.valueOf(cliente.getIdCliente()) }
         );
 
@@ -59,7 +59,7 @@ public class DCliente {
         database = dbHelper.getWritableDatabase();
         int rowsAffected = database.delete(
             DatabaseHelper.TABLA_CLIENTES,
-            DatabaseHelper.COLUMNA_CI + " = ?",
+            DatabaseHelper.COLUMNA_ID_CATEGORIA + " = ?",
             new String[]{ String.valueOf(idCliente) }
         );
         database.close();
@@ -71,7 +71,7 @@ public class DCliente {
         database = dbHelper.getReadableDatabase();
 
         String[] columnas = {
-            DatabaseHelper.COLUMNA_CI,
+            DatabaseHelper.COLUMNA_ID_CLIENTE,
             DatabaseHelper.COLUMNA_NOMBRE,
             DatabaseHelper.COLUMNA_TELEFONO,
             DatabaseHelper.COLUMNA_EMAIL,
@@ -91,7 +91,7 @@ public class DCliente {
         if (cursor.moveToFirst()) {
             do {
                 Cliente cliente = new Cliente();
-                cliente.setIdCliente( cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMNA_CI)) );
+                cliente.setIdCliente( cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMNA_ID_CLIENTE)) );
                 cliente.setNombre( cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMNA_NOMBRE)) );
                 cliente.setTelefono( cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMNA_TELEFONO)) );
                 cliente.setEmail( cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMNA_EMAIL)) );
