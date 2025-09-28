@@ -17,4 +17,5 @@
     <string name="categoria">Categoria</string>
     <string name="producto">Producto</string>
     <string name="emprendedor">Perfil Emprendedor</string>
+    <string name="seleccione_cliente">Seleccione cliente</string>
 </resources>
