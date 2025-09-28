@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TiendaEmprendedor">
         <activity
+            android:name=".presentacion.PEmprendedor"
+            android:exported="false" />
+        <activity
             android:name=".presentacion.PCategoria"
             android:exported="false" />
         <activity

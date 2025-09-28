@@ -3,11 +3,9 @@ package com.example.tiendaemprendedor.negocio;
 import android.content.Context;
 
 import com.example.tiendaemprendedor.datos.DCategoria;
-import com.example.tiendaemprendedor.models.Cliente;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class NCategoria {
     private int idCategoria;

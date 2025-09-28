@@ -9,19 +9,29 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.tiendaemprendedor.presentacion.PCategoria;
 import com.example.tiendaemprendedor.presentacion.PCliente;
+import com.example.tiendaemprendedor.presentacion.PEmprendedor;
 import com.example.tiendaemprendedor.presentacion.PProducto;
 
 public class MainActivity extends AppCompatActivity{
-    Button btnCliente, btnProducto, btnCategoria;
+    Button btnCliente, btnProducto, btnCategoria, btnPerfilEmprendedor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        btnPerfilEmprendedor = findViewById(R.id.btnPerfilEmprendor);
         btnCliente = findViewById(R.id.btnCliente);
         btnProducto = findViewById(R.id.btnProducto);
         btnCategoria = findViewById(R.id.btnCategoria);
+
+        btnPerfilEmprendedor.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(MainActivity.this, PEmprendedor.class);
+                startActivity(intent);
+            }
+        });
 
         btnCliente.setOnClickListener(new View.OnClickListener() {
             @Override

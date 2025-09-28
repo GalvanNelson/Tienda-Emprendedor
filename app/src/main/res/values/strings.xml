@@ -16,4 +16,5 @@
     <string name="listar">Listar</string>
     <string name="categoria">Categoria</string>
     <string name="producto">Producto</string>
+    <string name="emprendedor">Perfil Emprendedor</string>
 </resources>

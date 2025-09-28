@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="10dp"
+    tools:context=".presentacion.PEmprendedor">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:text="@string/emprendedor"
+        android:textAlignment="center"
+        android:textColor="@color/lavander"
+        android:textSize="30sp"
+        android:textStyle="bold"/>
+
+    <EditText
+        android:id="@+id/edtNombrePersona"
+        android:layout_width="match_parent"
+        android:imeOptions="actionNone"
+        android:layout_height="48dp"
+        android:hint="Nombre Propietario"/>
+
+    <EditText
+        android:id="@+id/edtNombreEmprendor"
+        android:layout_width="match_parent"
+        android:imeOptions="actionNone"
+        android:layout_height="48dp"
+        android:hint="Nombre Empresa"/>
+
+    <EditText
+        android:id="@+id/edtTelefonoEmpresa"
+        android:layout_width="match_parent"
+        android:inputType="phone"
+        android:imeOptions="actionNone"
+        android:layout_height="48dp"
+        android:hint="Telefono"/>
+
+
+    <EditText
+        android:id="@+id/edtUbicacionEmpresa"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:imeOptions="actionNone"
+        android:hint="Ubicacion"/>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:paddingBottom="10dp">
+
+        <Button
+            android:id="@+id/btnGuardarEmprendedor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/guardar"/>
+
+        <Button
+            android:id="@+id/btnActualizarEmprendedor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/actualizar"/>
+
+        <Button
+            android:id="@+id/btnEliminarEmprendedor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/eliminar" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvIdEmprendedor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="codigo:"
+            android:textSize="16sp"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/tvNombrePersona"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Propietario:"
+            android:textSize="16sp"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/tvNombreEmpresa"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nombmre Empresa:"
+            android:textSize="16sp"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/tvTelefonoEmprendedor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Telefono:"
+            android:textSize="16sp"
+            android:padding="8dp"/>
+
+        <TextView
+            android:id="@+id/tvUbicacionEmprendedor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ubicacion"
+            android:textSize="16sp"
+            android:padding="8dp"/>
+    </LinearLayout>
+
+</LinearLayout>

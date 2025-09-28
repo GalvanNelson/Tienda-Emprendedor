@@ -47,7 +47,7 @@ public class PCategoria extends AppCompatActivity{
 
         //guarda el cliente y actualiza la lista
         btnGuardarCategoria.setOnClickListener(view -> {
-            GuardarCategoria();
+            registrarCategoria();
             listarCategorias();
         });
 
@@ -61,7 +61,7 @@ public class PCategoria extends AppCompatActivity{
         });
     }
 
-    public void GuardarCategoria(){
+    public void registrarCategoria(){
         if (edtNombreCategoria.getText().toString().isEmpty() || edtDescripcion.getText().toString().isEmpty()) {
             Toast.makeText(this, "Por favor, complete todos los campos", Toast.LENGTH_SHORT).show();
             return;
