@@ -1,47 +1,103 @@
 package com.example.tiendaemprendedor.negocio;
-
 import android.content.Context;
-
 import com.example.tiendaemprendedor.datos.DCliente;
-import com.example.tiendaemprendedor.models.Cliente;
-
-import java.util.List;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class NCliente {
-
+    private int idCliente;
+    private String nombreCliente;
+    private String telefono;
+    private String email;
+    private String direccion;
     private DCliente dCliente;
+    private NCliente nCliente;
     public NCliente(Context context){
         this.dCliente = new DCliente(context);
     }
 
-    public boolean registrarCliente(Cliente cliente) {
-        // Aquí se pueden agregar validaciones de negocio antes de guardar
-        if (cliente.getNombre() == null || cliente.getNombre().trim().isEmpty()) {
-            // Lógica de validación
-            return false;
-        }
-        return dCliente.registrarCliente(cliente);
+    public String getEmail() {
+        return email;
     }
 
-    public boolean actualizarCliente(Cliente cliente) {
-        // Aquí se pueden agregar validaciones de negocio antes de actualizar
-        if (cliente.getIdCliente() <= 0) {
-            // Lógica de validación
-            return false;
-        }
-        return dCliente.modificarCliente(cliente);
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public boolean eliminarCliente(int idCliente) {
-        // Aquí se pueden agregar validaciones de negocio antes de eliminar
-        if (idCliente <= 0) {
-            // Lógica de validación
-            return false;
-        }
-        return dCliente.eliminarCliente(idCliente);
+    public int getIdCliente() {
+        return idCliente;
     }
 
-    public List<Cliente> listarClientes() {
-        return dCliente.listarClientes();
+    public void setIdCliente(int idCliente) {
+        this.idCliente = idCliente;
+    }
+
+    public String getNombreCliente() {
+        return nombreCliente;
+    }
+
+    public void setNombreCliente(String nombreCliente) {
+        this.nombreCliente = nombreCliente;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
+    }
+
+    public DCliente getdCliente() {
+        return dCliente;
+    }
+
+    public void setdCliente(DCliente dCliente) {
+        this.dCliente = dCliente;
+    }
+
+    public NCliente getnCliente() {
+        return nCliente;
+    }
+
+    public void setnCliente(NCliente nCliente) {
+        this.nCliente = nCliente;
+    }
+
+    public boolean registrarCliente(String nombreCliente, String telefono, String email, String direccion){
+        setNombreCliente(nombreCliente);
+        setEmail(email);
+        setTelefono(telefono);
+        setDireccion(direccion);
+        return this.dCliente.registrarCliente(getNombreCliente(), getTelefono(), getEmail(), getDireccion());
+    }
+
+    public boolean actualizarCliente(int idCliente, String nombreCliente, String telefono, String email, String direccion){
+        setIdCliente(idCliente);
+        setNombreCliente(nombreCliente);
+        setTelefono(telefono);
+        setEmail(email);
+        setDireccion(direccion);
+        return this.dCliente.actualizarCliente(getIdCliente(), getNombreCliente(), getTelefono(), getEmail(), getDireccion());
+    }
+
+    public boolean eliminarCliente(int idCliente){
+        setIdCliente(idCliente);
+        if(getIdCliente() <= 0){
+            return false;
+        } else {
+            return this.dCliente.eliminarCliente(getIdCliente());
+        }
+    }
+    public ArrayList<HashMap<String, String>> listarClientes(){
+        return this.dCliente.listarClientes();
     }
 }

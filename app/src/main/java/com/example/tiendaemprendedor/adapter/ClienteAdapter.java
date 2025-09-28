@@ -6,28 +6,18 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ImageButton;
 import android.widget.TextView;
-import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.example.tiendaemprendedor.R;
-import com.example.tiendaemprendedor.models.Cliente;
-import com.example.tiendaemprendedor.presentacion.PCliente;
-
-import java.util.List;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class ClienteAdapter extends RecyclerView.Adapter<ClienteAdapter.ClienteViewHolder> {
-    private List<Cliente> clientes;
+    private ArrayList<HashMap<String, String>> clientes = new ArrayList<>();
     private OnClienteEditListener editListener;
 
-    public interface OnClienteEditListener {
-        void onClienteEdit(Cliente cliente);
-    }
-
-    public ClienteAdapter(List<Cliente> clientes, OnClienteEditListener editListener) {
+    public ClienteAdapter(ArrayList<HashMap<String, String>> clientes) {
         this.clientes = clientes;
-        this.editListener = editListener;
     }
 
     @Override
@@ -38,17 +28,12 @@ public class ClienteAdapter extends RecyclerView.Adapter<ClienteAdapter.ClienteV
 
     @Override
     public void onBindViewHolder(@NonNull ClienteViewHolder holder, int position) {
-        Cliente cliente = clientes.get(position);
-        holder.nombre.setText(cliente.getNombre());
-        holder.codigo.setText(String.valueOf(cliente.getIdCliente()));
-
-        // Configurar los botones de editar y eliminar
-        holder.btnEditar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (editListener != null) {
-                    editListener.onClienteEdit(cliente);
-                }
+        HashMap<String, String> cliente = clientes.get(position);
+        holder.codigo.setText(cliente.get("idCliente"));
+        holder.nombre.setText(cliente.get("nombreCliente"));
+        holder.btnEditar.setOnClickListener(v -> {
+            if (editListener != null) {
+                editListener.onEditCliente(cliente);
             }
         });
     }
@@ -56,6 +41,14 @@ public class ClienteAdapter extends RecyclerView.Adapter<ClienteAdapter.ClienteV
     @Override
     public int getItemCount() {
         return clientes.size();
+    }
+
+    public void setOnSelectItemCliente(OnClienteEditListener listener) {
+        this.editListener = listener;
+    }
+
+    public interface OnClienteEditListener {
+        void onEditCliente(HashMap<String, String> cliente);
     }
 
     public static class ClienteViewHolder extends RecyclerView.ViewHolder {
