@@ -36,37 +36,109 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        String CREATE_EMPRESA_TABLE = "CREATE TABLE " + TABLA_EMPRENDEDOR + "("
-                + COLUMNA_ID_EMPRENDEDOR + " INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + COLUMNA_NOMBRE_PERSONA + " TEXT,"
-                + COLUMNA_NOMBRE_EMPRESA + " TEXT,"
-                + COLUMNA_TELEFONO_EMPRESA + " TEXT,"
-                + COLUMNA_UBICACION + " TEXT" + ")";
+        String CREATE_EMPRESA_TABLE = "CREATE TABLE " + TABLA_EMPRENDEDOR + "(" +
+                COLUMNA_ID_EMPRENDEDOR + " INTEGER PRIMARY KEY AUTOINCREMENT," +
+                COLUMNA_NOMBRE_PERSONA + " TEXT," +
+                COLUMNA_NOMBRE_EMPRESA + " TEXT," +
+                COLUMNA_TELEFONO_EMPRESA + " TEXT," +
+                COLUMNA_UBICACION + " TEXT" + ")";
 
-        String CREATE_CLIENTES_TABLE = "CREATE TABLE " + TABLA_CLIENTES + "("
-                + COLUMNA_ID_CLIENTE + " INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + COLUMNA_NOMBRE + " TEXT,"
-                + COLUMNA_TELEFONO + " TEXT,"
-                + COLUMNA_EMAIL + " TEXT,"
-                + COLUMNA_DIRECCION + " TEXT" + ")";
+        String CREATE_CLIENTES_TABLE = "CREATE TABLE " + TABLA_CLIENTES + "(" +
+                COLUMNA_ID_CLIENTE + " INTEGER PRIMARY KEY AUTOINCREMENT," +
+                COLUMNA_NOMBRE + " TEXT," +
+                COLUMNA_TELEFONO + " TEXT," +
+                COLUMNA_EMAIL + " TEXT," +
+                COLUMNA_DIRECCION + " TEXT" + ")";
 
-        String CREATE_CATEGORIA_TABLE = "CREATE TABLE " + TABLA_CATEGORIA + "("
-                + COLUMNA_ID_CATEGORIA + " INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + COLUMNA_NOMBRE_CATEGORIA + " TEXT,"
-                + COLUMNA_DESCRIPCION + " TEXT" + ")";
+        String CREATE_CATEGORIA_TABLE = "CREATE TABLE " + TABLA_CATEGORIA + "(" +
+                COLUMNA_ID_CATEGORIA + " INTEGER PRIMARY KEY AUTOINCREMENT," +
+                COLUMNA_NOMBRE_CATEGORIA + " TEXT," +
+                COLUMNA_DESCRIPCION + " TEXT" + ")";
 
-        String CREATE_PRODUCTOS_TABLE = "CREATE TABLE " + TABLA_PRODUCTOS + "("
-                + COLUMNA_ID_PRODUCTO + " INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + COLUMNA_NOMBRE_PRODUCTO + " TEXT,"
-                + COLUMNA_PRECIO + " REAL,"
-                + COLUMNA_STOCK + " INTEGER,"
-                + COLUMNA_ID_CATEGORIA_FK + " INTEGER,"
-                + "FOREIGN KEY(" + COLUMNA_ID_CATEGORIA_FK + ") REFERENCES " + TABLA_CATEGORIA + "(" + COLUMNA_ID_CATEGORIA + "))";
+        String CREATE_PRODUCTOS_TABLE = "CREATE TABLE " + TABLA_PRODUCTOS + "(" +
+                COLUMNA_ID_PRODUCTO + " INTEGER PRIMARY KEY AUTOINCREMENT," +
+                COLUMNA_NOMBRE_PRODUCTO + " TEXT," +
+                COLUMNA_PRECIO + " REAL," +
+                COLUMNA_STOCK + " INTEGER," +
+                COLUMNA_ID_CATEGORIA_FK + " INTEGER," +
+                "FOREIGN KEY(" + COLUMNA_ID_CATEGORIA_FK + ") REFERENCES " + TABLA_CATEGORIA + "(" + COLUMNA_ID_CATEGORIA + "))";
+
+        String CREATE_NOTA_VENTA_TABLE = "CREATE TABLE NotaVenta (" +
+                "idNotaVenta INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT," +
+                "fecha TEXT NULL," +
+                "formaPago TEXT NULL," +
+                "precioTotal REAL NULL," +
+                "idProducto TEXT NULL," +
+                "idCliente INTEGER NULL," +
+                "idEmprendedor INTEGER NULL," +
+                "FOREIGN KEY (idCliente) REFERENCES clientes(idCliente) ON DELETE NO ACTION ON UPDATE NO ACTION," +
+                "FOREIGN KEY (idEmprendedor) REFERENCES emprendedor(idEmprendedor) ON DELETE NO ACTION ON UPDATE NO ACTION" +
+                ")";
+
+        String CREATE_DETALLE_VENTA_TABLE = "CREATE TABLE DetalleVenta (" +
+                "idDetalleVenta INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT," +
+                "cantidad INTEGER NULL," +
+                "precioUnitario REAL NULL," +
+                "subTotal REAL NULL," +
+                "idProducto INTEGER NULL," +
+                "idNotaVenta INTEGER NULL," +
+                "FOREIGN KEY (idNotaVenta) REFERENCES NotaVenta(idNotaVenta) ON DELETE NO ACTION ON UPDATE NO ACTION," +
+                "FOREIGN KEY (idProducto) REFERENCES productos(idProducto) ON DELETE NO ACTION ON UPDATE NO ACTION" +
+                ")";
 
         db.execSQL(CREATE_EMPRESA_TABLE);
         db.execSQL(CREATE_CLIENTES_TABLE);
         db.execSQL(CREATE_CATEGORIA_TABLE);
         db.execSQL(CREATE_PRODUCTOS_TABLE);
+        db.execSQL(CREATE_NOTA_VENTA_TABLE);
+        db.execSQL(CREATE_DETALLE_VENTA_TABLE);
+
+        // Datos de prueba para Emprendedor
+        db.execSQL("INSERT INTO " + TABLA_EMPRENDEDOR + " (" + COLUMNA_NOMBRE_PERSONA + ", " + COLUMNA_NOMBRE_EMPRESA + ", " + COLUMNA_TELEFONO_EMPRESA + ", " + COLUMNA_UBICACION + ") VALUES " +
+                "('Ana Torres', 'Tecno ClickClock', '555123456', 'Av. Central 123')");
+
+        // Datos de prueba para Clientes
+        db.execSQL("INSERT INTO " + TABLA_CLIENTES + " (" + COLUMNA_NOMBRE + ", " + COLUMNA_TELEFONO + ", " + COLUMNA_EMAIL + ", " + COLUMNA_DIRECCION + ") VALUES " +
+                "('Carlos Gómez', '555111222', 'carlos@gmail.com', 'Calle 1 #100')," +
+                "('María López', '555333444', 'maria@gmail.com', 'Calle 2 #200')," +
+                "('Pedro Sánchez', '555222333', 'pedro@gmail.com', 'Calle 3 #300')," +
+                "('Lucía Fernández', '555444555', 'lucia@gmail.com', 'Calle 4 #400')," +
+                "('Jorge Ramírez', '555666777', 'jorge@gmail.com', 'Calle 5 #500')," +
+                "('Sofía Herrera', '555888999', 'sofia@gmail.com', 'Calle 6 #600')," +
+                "('Miguel Torres', '555000111', 'miguel@gmail.com', 'Calle 7 #700')," +
+                "('Valeria Castro', '555222444', 'valeria@gmail.com', 'Calle 8 #800')," +
+                "('Andrés Ruiz', '555333555', 'andres@gmail.com', 'Calle 9 #900')," +
+                "('Paula Medina', '555444666', 'paula@gmail.com', 'Calle 10 #1000')");
+
+        // Datos de prueba para Categorías
+        db.execSQL("INSERT INTO " + TABLA_CATEGORIA + " (" + COLUMNA_NOMBRE_CATEGORIA + ", " + COLUMNA_DESCRIPCION + ") VALUES " +
+                "('Electrodomésticos', 'Aparatos eléctricos para el hogar')," +
+                "('Tecnología', 'Productos electrónicos y de computación')");
+
+        // Datos de prueba para Productos
+        db.execSQL("INSERT INTO " + TABLA_PRODUCTOS + " (" + COLUMNA_NOMBRE_PRODUCTO + ", " + COLUMNA_PRECIO + ", " + COLUMNA_STOCK + ", " + COLUMNA_ID_CATEGORIA_FK + ") VALUES " +
+                // Electrodomésticos (idCategoria = 1)
+                "('Refrigerador LG', 12000, 5, 1)," +
+                "('Microondas Samsung', 2500, 10, 1)," +
+                "('Licuadora Oster', 900, 15, 1)," +
+                "('Aspiradora Philips', 1800, 8, 1)," +
+                "('Lavadora Whirlpool', 8500, 4, 1)," +
+                "('Secadora Mabe', 7000, 3, 1)," +
+                "('Plancha Black+Decker', 400, 20, 1)," +
+                "('Cafetera Hamilton', 650, 12, 1)," +
+                "('Tostadora Oster', 500, 10, 1)," +
+                "('Batidora KitchenAid', 2200, 6, 1)," +
+                // Tecnología (idCategoria = 2)
+                "('Laptop HP', 15000, 7, 2)," +
+                "('Smartphone Samsung', 9000, 15, 2)," +
+                "('Tablet Lenovo', 4000, 10, 2)," +
+                "('Monitor LG 24\"', 3500, 8, 2)," +
+                "('Teclado Logitech', 600, 25, 2)," +
+                "('Mouse Logitech', 350, 30, 2)," +
+                "('Impresora Epson', 2500, 5, 2)," +
+                "('Smartwatch Xiaomi', 1800, 12, 2)," +
+                "('Audífonos Sony', 1200, 18, 2)," +
+                "('Cámara Canon', 8000, 4, 2)");
     }
 
     public DatabaseHelper(Context context) {
@@ -75,9 +147,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLA_EMPRENDEDOR);
         db.execSQL("DROP TABLE IF EXISTS " + TABLA_CLIENTES);
         db.execSQL("DROP TABLE IF EXISTS " + TABLA_CATEGORIA);
         db.execSQL("DROP TABLE IF EXISTS " + TABLA_PRODUCTOS);
+        db.execSQL("DROP TABLE IF EXISTS NotaVenta");
+        db.execSQL("DROP TABLE IF EXISTS DetalleVenta");
         onCreate(db);
     }
 }
