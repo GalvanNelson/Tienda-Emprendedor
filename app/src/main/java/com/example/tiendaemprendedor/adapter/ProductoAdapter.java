@@ -29,11 +29,11 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
     @Override
     public void onBindViewHolder(ProductoViewHolder holder, int position) {
         HashMap<String, String> producto = productos.get(position);
-        holder.tvIdProducto.setText(producto.get("idProducto"));
-        holder.tvNombreProducto.setText(producto.get("nombreProducto"));
-        holder.tvPrecio.setText(producto.get("precio"));
-        holder.tvStock.setText(producto.get("stock"));
-        holder.tvNombreCategoria.setText(producto.get("nombreCategoria"));
+        holder.tvIdProducto.setText("codigo: " + producto.get("idProducto"));
+        holder.tvNombreProducto.setText("nombre: " + producto.get("nombreProducto"));
+        holder.tvPrecio.setText("precio: " + producto.get("precio") + "Bs.");
+        holder.tvStock.setText("stock: " + producto.get("stock"));
+        holder.tvNombreCategoria.setText("categoria: " + producto.get("nombreCategoria"));
         holder.btnEditar.setOnClickListener(v -> {
             if (editListener != null) {
                 editListener.onEditProducto(producto);

@@ -77,6 +77,14 @@
             android:layout_height="wrap_content"
             android:text="@string/eliminar" />
 
+        <ImageButton
+            android:id="@+id/btnCompartirCatalogo"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@android:color/darker_gray"
+            android:src="@android:drawable/ic_menu_share"
+            android:contentDescription="Compartir catálogo"/>
+
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
