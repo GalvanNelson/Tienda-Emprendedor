@@ -12,48 +12,42 @@
     <!-- Encabezado: Empresa -->
     <TextView
         android:id="@+id/tvEmpresa"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Empresa"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-
-    <!-- Buscador/selector de productos -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="horizontal">
-
-        <EditText
-            android:id="@+id/etBuscarProducto"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:hint="Buscar producto..." />
-
-        <Button
-            android:id="@+id/btnAgregarProducto"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:text="Agregar" />
-    </LinearLayout>
-
-    <!-- Lista de productos seleccionados -->
-    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Seleccionados"
-        android:textStyle="bold" />
+        android:text="Empresa: "
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:layout_marginBottom="8dp"/>
 
+    <!-- Título: Productos -->
+    <TextView
+        android:text="Productos"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <!-- Lista de productos disponibles -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvProductos"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- Título: Carrito -->
+    <TextView
+        android:text="Carrito"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <!-- Lista de productos seleccionados -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCarrito"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:overScrollMode="never" />
+        android:layout_weight="1"/>
 
     <!-- Cliente y pago -->
     <LinearLayout
@@ -66,13 +60,12 @@
             android:id="@+id/spCliente"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:prompt="@string/seleccione_cliente" />
+            android:prompt="@string/seleccione_cliente"/>
 
         <Spinner
             android:id="@+id/spMetodoPago"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp" />
+            android:layout_height="48dp" />
     </LinearLayout>
 
     <!-- Total y confirmar -->
@@ -85,18 +78,19 @@
 
         <TextView
             android:id="@+id/tvTotal"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:text="Total: 0.00"
+            android:textStyle="bold"
             android:textSize="18sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
 
         <Button
             android:id="@+id/btnConfirmar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Confirmar venta" />
+            android:text="Confirmar venta"
+            android:layout_marginTop="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
     </LinearLayout>
 
 </LinearLayout>
