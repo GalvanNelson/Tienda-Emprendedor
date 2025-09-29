@@ -1,11 +1,15 @@
 package com.example.tiendaemprendedor.presentacion;
 
+import android.content.Intent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.pdf.PdfDocument;
+import android.net.Uri;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.Spinner;
+import android.os.Environment;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -16,13 +20,20 @@ import com.example.tiendaemprendedor.adapter.CategoriaAdapter;
 import com.example.tiendaemprendedor.adapter.ProductoAdapter;
 import com.example.tiendaemprendedor.negocio.NCategoria;
 import com.example.tiendaemprendedor.negocio.NProducto;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 public class PProducto extends AppCompatActivity {
     private Button btnGuardarProducto, btnActualizarProducto, btnEliminarProducto;
+    private ImageButton btnCompartirCatalogo;
     private EditText edtNombreProducto, edtPrecio, edtStock;
     private Spinner spCategoria;
     private NProducto nProducto;
@@ -49,6 +60,7 @@ public class PProducto extends AppCompatActivity {
         edtStock = findViewById(R.id.edtStock);
         spCategoria = findViewById(R.id.spCategoria);
         rvListaProductos = findViewById(R.id.rvListaProductos);
+        btnCompartirCatalogo = findViewById(R.id.btnCompartirCatalogo);
         listaCategorias = new ArrayList<>();
         nProducto = new NProducto(this);
         listarProductos();
@@ -68,6 +80,11 @@ public class PProducto extends AppCompatActivity {
             eliminarProducto();
             listarProductos();
         });
+
+        btnCompartirCatalogo.setOnClickListener(view -> {
+            generarYCompartirCatalogoPDF();
+        });
+
     }
 
     private void cargarCategoriasEnSpinner() {
@@ -182,4 +199,63 @@ public class PProducto extends AppCompatActivity {
         rvListaProductos.setLayoutManager(new LinearLayoutManager(this));
         rvListaProductos.setAdapter(adapter);
     }
+
+    private void generarYCompartirCatalogoPDF() {
+        ArrayList<HashMap<String, String>> listaProductos = nProducto.listarProducto();
+        if (listaProductos == null || listaProductos.isEmpty()) {
+            Toast.makeText(this, "No hay productos para compartir", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        PdfDocument pdfDocument = new PdfDocument();
+        Paint paint = new Paint();
+        int pageWidth = 300;
+        int pageHeight = 600;
+        int y = 30;
+        PdfDocument.PageInfo pageInfo = new PdfDocument.PageInfo.Builder(pageWidth, pageHeight, 1).create();
+        PdfDocument.Page page = pdfDocument.startPage(pageInfo);
+        Canvas canvas = page.getCanvas();
+        paint.setTextSize(14);
+        canvas.drawText("Catálogo de Productos", 60, y, paint);
+        y += 30;
+        paint.setTextSize(10);
+        for (HashMap<String, String> producto : listaProductos) {
+            String nombre = producto.get("nombreProducto");
+            String precio = producto.get("precio");
+            String stock = producto.get("stock");
+            canvas.drawText("Producto: " + nombre, 10, y, paint); y += 15;
+            canvas.drawText("Precio: S/ " + precio + " | Stock: " + stock, 10, y, paint); y += 20;
+            y += 5;
+            if (y > pageHeight - 40) break;
+        }
+        pdfDocument.finishPage(page);
+        File pdfFile = new File(getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), "catalogo_productos.pdf");
+        try {
+            FileOutputStream fos = new FileOutputStream(pdfFile);
+            pdfDocument.writeTo(fos);
+            fos.close();
+        } catch (Exception e) {
+            Toast.makeText(this, "Error al crear PDF: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            pdfDocument.close();
+            return;
+        }
+        pdfDocument.close();
+
+        if (!pdfFile.exists()) {
+            Toast.makeText(this, "No se pudo crear el archivo PDF", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", pdfFile);
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("application/pdf");
+        intent.putExtra(Intent.EXTRA_STREAM, uri);
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        // No forzar WhatsApp, dejar que el usuario elija la app
+        try {
+            startActivity(Intent.createChooser(intent, "Compartir catálogo PDF"));
+        } catch (Exception e) {
+            Toast.makeText(this, "No se pudo compartir el archivo", Toast.LENGTH_SHORT).show();
+        }
+    }
+
 }
