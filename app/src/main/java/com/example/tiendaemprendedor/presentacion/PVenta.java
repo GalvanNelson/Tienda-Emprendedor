@@ -27,6 +27,8 @@ import java.util.HashMap;
 public class PVenta extends AppCompatActivity {
     private ArrayList<HashMap<String, String>> listaClientes; // Guardar la lista de categorías con IDs
     private NProducto nProducto;
+    private NEmprendedor nEmprendedor;
+    private NCliente nCliente;
     private String idProductoSeleccionado = null;
     private TextView tvEmpresa;
     private Spinner spCliente;
@@ -44,6 +46,9 @@ public class PVenta extends AppCompatActivity {
             return insets;
         });
         nProducto = new NProducto(this);
+        nEmprendedor = new NEmprendedor(this);
+        nCliente = new NCliente(this);
+
         listaClientes = new ArrayList<>();
         tvEmpresa = findViewById(R.id.tvEmpresa);
         spCliente = findViewById(R.id.spCliente);
@@ -62,7 +67,6 @@ public class PVenta extends AppCompatActivity {
     }
 
     private void nombreEmprendedor() {
-        NEmprendedor nEmprendedor = new NEmprendedor(this);
         // Suponiendo que tienes un método para obtener el emprendedor actual
         HashMap<String, String> infoEmprendedor = nEmprendedor.mostrarInformacionEmprendedor();
         if (infoEmprendedor != null) {
@@ -71,7 +75,6 @@ public class PVenta extends AppCompatActivity {
     }
 
     private void cargarClientesEnSpinner() {
-        NCliente nCliente = new NCliente(this);
         listaClientes = nCliente.listarClientes();
         ArrayList<String> nombreCliente = new ArrayList<>();
 

@@ -37,6 +37,7 @@ public class PProducto extends AppCompatActivity {
     private EditText edtNombreProducto, edtPrecio, edtStock;
     private Spinner spCategoria;
     private NProducto nProducto;
+    private NCategoria nCategoria;
     private RecyclerView rvListaProductos;
     private String idProductoSeleccionado = null;
     private ArrayList<HashMap<String, String>> listaCategorias; // Guardar la lista de categorías con IDs
@@ -63,6 +64,7 @@ public class PProducto extends AppCompatActivity {
         btnCompartirCatalogo = findViewById(R.id.btnCompartirCatalogo);
         listaCategorias = new ArrayList<>();
         nProducto = new NProducto(this);
+        nCategoria = new NCategoria(this);
         listarProductos();
         cargarCategoriasEnSpinner();
 
@@ -88,7 +90,7 @@ public class PProducto extends AppCompatActivity {
     }
 
     private void cargarCategoriasEnSpinner() {
-        NCategoria nCategoria = new NCategoria(this);
+
         listaCategorias = nCategoria.listarCategorias(); // Guardar la lista para acceder a los IDs
         ArrayList<String> nombresCategorias = new ArrayList<>();
 
