@@ -29,7 +29,7 @@ public class PCliente extends AppCompatActivity{
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.p_cliente);
+        setContentView(R.layout.activity_pcliente);
 
         // Inicialización de vistas
         btnGuardarCliente = findViewById(R.id.btnGuardarCliente);
