@@ -84,7 +84,7 @@ public class PProducto extends AppCompatActivity {
         });
 
         btnCompartirCatalogo.setOnClickListener(view -> {
-            generarYCompartirCatalogoPDF();
+            compartirCatalogo();
         });
 
     }
@@ -202,7 +202,7 @@ public class PProducto extends AppCompatActivity {
         rvListaProductos.setAdapter(adapter);
     }
 
-    private void generarYCompartirCatalogoPDF() {
+    private void compartirCatalogo() {
         ArrayList<HashMap<String, String>> listaProductos = nProducto.listarProducto();
         if (listaProductos == null || listaProductos.isEmpty()) {
             Toast.makeText(this, "No hay productos para compartir", Toast.LENGTH_SHORT).show();
