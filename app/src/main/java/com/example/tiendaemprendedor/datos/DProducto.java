@@ -18,12 +18,14 @@ public class DProducto {
         dbHelper = new DatabaseHelper(context);
     }
 
-    public boolean registrarProducto(String nombreProducto, double precio, int stock, int idCategoria) {
+    public boolean registrarProducto(String nombreProducto, double precio, double precioOferta, double precioMayorista, int stock, int idCategoria) {
         try {
             database = dbHelper.getWritableDatabase();
             ContentValues values = new ContentValues();
             values.put("nombreProducto", nombreProducto);
             values.put("precio", precio);
+            values.put("precioOferta", precioOferta);
+            values.put("precioMayorista", precioMayorista);
             values.put("stock", stock);
             values.put("idCategoria", idCategoria);
 
@@ -37,12 +39,14 @@ public class DProducto {
         }
     }
 
-    public boolean actualizarProducto(int idProducto, String nombreProducto, double precio, int stock, int idCategoria) {
+    public boolean actualizarProducto(int idProducto, String nombreProducto, double precio, double precioOferta, double precioMayorista, int stock, int idCategoria) {
         try {
             database = dbHelper.getWritableDatabase();
             ContentValues values = new ContentValues();
             values.put("nombreProducto", nombreProducto);
             values.put("precio", precio);
+            values.put("precioOferta", precioOferta);
+            values.put("precioMayorista", precioMayorista);
             values.put("stock", stock);
             values.put("idCategoria", idCategoria);
 
@@ -72,7 +76,8 @@ public class DProducto {
     public ArrayList<HashMap<String, String>> listarProducto() {
         ArrayList<HashMap<String, String>> lista = new ArrayList<>();
         database = dbHelper.getReadableDatabase();
-        Cursor cursor = database.rawQuery("SELECT idProducto, nombreProducto, precio, stock, idCategoria FROM productos", null);
+        // Se incluyen las columnas precioOferta y precioMayorista en la consulta
+        Cursor cursor = database.rawQuery("SELECT idProducto, nombreProducto, precio, precioOferta, precioMayorista, stock, idCategoria FROM productos", null);
 
         if (cursor.moveToFirst()) {
             do {
@@ -80,6 +85,8 @@ public class DProducto {
                 producto.put("idProducto", cursor.getString(cursor.getColumnIndexOrThrow("idProducto")));
                 producto.put("nombreProducto", cursor.getString(cursor.getColumnIndexOrThrow("nombreProducto")));
                 producto.put("precio", cursor.getString(cursor.getColumnIndexOrThrow("precio")));
+                producto.put("precioOferta", cursor.getString(cursor.getColumnIndexOrThrow("precioOferta")));
+                producto.put("precioMayorista", cursor.getString(cursor.getColumnIndexOrThrow("precioMayorista")));
                 producto.put("stock", cursor.getString(cursor.getColumnIndexOrThrow("stock")));
                 producto.put("idCategoria", cursor.getString(cursor.getColumnIndexOrThrow("idCategoria")));
                 lista.add(producto);

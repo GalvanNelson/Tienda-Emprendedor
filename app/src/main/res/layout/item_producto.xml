@@ -48,6 +48,22 @@
                 android:layout_marginTop="4dp" />
 
             <TextView
+                android:id="@+id/tvPrecioOferta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Precio Oferta:"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/tvPrecioMayorista"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Precio Mayorista:"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
                 android:id="@+id/tvStock"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

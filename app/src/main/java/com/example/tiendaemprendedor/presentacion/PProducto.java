@@ -34,7 +34,7 @@ import android.widget.Toast;
 public class PProducto extends AppCompatActivity {
     private Button btnGuardarProducto, btnActualizarProducto, btnEliminarProducto;
     private ImageButton btnCompartirCatalogo;
-    private EditText edtNombreProducto, edtPrecio, edtStock;
+    private EditText edtNombreProducto, edtPrecio, edtPrecioOferta, edtPrecioMayorista, edtStock;
     private Spinner spCategoria;
     private NProducto nProducto;
     private NCategoria nCategoria;

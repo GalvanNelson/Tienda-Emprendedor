@@ -33,6 +33,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COLUMNA_PRECIO = "precio";
     public static final String COLUMNA_STOCK = "stock";
     public static final String COLUMNA_ID_CATEGORIA_FK = "idCategoria";
+    private static final String COLUMNA_PRECIO_OFERTA = "precioOferta";
+    private static final String COLUMNA_PRECIO_MAYORISTA = "precioMayorista";
 
     @Override
     public void onCreate(SQLiteDatabase db) {
@@ -59,6 +61,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COLUMNA_ID_PRODUCTO + " INTEGER PRIMARY KEY AUTOINCREMENT," +
                 COLUMNA_NOMBRE_PRODUCTO + " TEXT," +
                 COLUMNA_PRECIO + " REAL," +
+                COLUMNA_PRECIO_OFERTA + " REAL," +
+                COLUMNA_PRECIO_MAYORISTA + " REAL," +
                 COLUMNA_STOCK + " INTEGER," +
                 COLUMNA_ID_CATEGORIA_FK + " INTEGER," +
                 "FOREIGN KEY(" + COLUMNA_ID_CATEGORIA_FK + ") REFERENCES " + TABLA_CATEGORIA + "(" + COLUMNA_ID_CATEGORIA + "))";
@@ -116,29 +120,29 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "('Tecnología', 'Productos electrónicos y de computación')");
 
         // Datos de prueba para Productos
-        db.execSQL("INSERT INTO " + TABLA_PRODUCTOS + " (" + COLUMNA_NOMBRE_PRODUCTO + ", " + COLUMNA_PRECIO + ", " + COLUMNA_STOCK + ", " + COLUMNA_ID_CATEGORIA_FK + ") VALUES " +
-                // Electrodomésticos (idCategoria = 1)
-                "('Refrigerador LG', 12000, 5, 1)," +
-                "('Microondas Samsung', 2500, 10, 1)," +
-                "('Licuadora Oster', 900, 15, 1)," +
-                "('Aspiradora Philips', 1800, 8, 1)," +
-                "('Lavadora Whirlpool', 8500, 4, 1)," +
-                "('Secadora Mabe', 7000, 3, 1)," +
-                "('Plancha Black+Decker', 400, 20, 1)," +
-                "('Cafetera Hamilton', 650, 12, 1)," +
-                "('Tostadora Oster', 500, 10, 1)," +
-                "('Batidora KitchenAid', 2200, 6, 1)," +
+        db.execSQL("INSERT INTO " + TABLA_PRODUCTOS + " (" + COLUMNA_NOMBRE_PRODUCTO + ", " + COLUMNA_PRECIO + ", "+ COLUMNA_PRECIO_OFERTA +", "+ COLUMNA_PRECIO_MAYORISTA +", "+ COLUMNA_STOCK + ", " + COLUMNA_ID_CATEGORIA_FK + ") VALUES " +
+                // Electrodomésticos (idCategoria = 1) - ('Nombre', Precio, PrecioOferta, PrecioMayorista, Stock, idCat)
+                "('Refrigerador LG', 12000, 10800, 9600, 5, 1)," +
+                "('Microondas Samsung', 2500, 2250, 2000, 10, 1)," +
+                "('Licuadora Oster', 900, 810, 720, 15, 1)," +
+                "('Aspiradora Philips', 1800, 1620, 1440, 8, 1)," +
+                "('Lavadora Whirlpool', 8500, 7650, 6800, 4, 1)," +
+                "('Secadora Mabe', 7000, 6300, 5600, 3, 1)," +
+                "('Plancha Black+Decker', 400, 360, 320, 20, 1)," +
+                "('Cafetera Hamilton', 650, 585, 520, 12, 1)," +
+                "('Tostadora Oster', 500, 450, 400, 10, 1)," +
+                "('Batidora KitchenAid', 2200, 1980, 1760, 6, 1)," +
                 // Tecnología (idCategoria = 2)
-                "('Laptop HP', 15000, 7, 2)," +
-                "('Smartphone Samsung', 9000, 15, 2)," +
-                "('Tablet Lenovo', 4000, 10, 2)," +
-                "('Monitor LG 24\"', 3500, 8, 2)," +
-                "('Teclado Logitech', 600, 25, 2)," +
-                "('Mouse Logitech', 350, 30, 2)," +
-                "('Impresora Epson', 2500, 5, 2)," +
-                "('Smartwatch Xiaomi', 1800, 12, 2)," +
-                "('Audífonos Sony', 1200, 18, 2)," +
-                "('Cámara Canon', 8000, 4, 2)");
+                "('Laptop HP', 15000, 13500, 12000, 7, 2)," +
+                "('Smartphone Samsung', 9000, 8100, 7200, 15, 2)," +
+                "('Tablet Lenovo', 4000, 3600, 3200, 10, 2)," +
+                "('Monitor LG 24\"', 3500, 3150, 2800, 8, 2)," +
+                "('Teclado Logitech', 600, 540, 480, 25, 2)," +
+                "('Mouse Logitech', 350, 315, 280, 30, 2)," +
+                "('Impresora Epson', 2500, 2250, 2000, 5, 2)," +
+                "('Smartwatch Xiaomi', 1800, 1620, 1440, 12, 2)," +
+                "('Audífonos Sony', 1200, 1080, 960, 18, 2)," +
+                "('Cámara Canon', 8000, 7200, 6400, 4, 2)");
     }
 
     public DatabaseHelper(Context context) {
