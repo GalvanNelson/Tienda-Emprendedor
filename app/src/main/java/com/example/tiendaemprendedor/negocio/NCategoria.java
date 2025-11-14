@@ -2,7 +2,9 @@ package com.example.tiendaemprendedor.negocio;
 
 import android.content.Context;
 
-import com.example.tiendaemprendedor.datos.DCategoria;
+import com.example.tiendaemprendedor.datos.ICategoriaDatos;
+import com.example.tiendaemprendedor.datos.CategoriaDatosProxy;
+
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -11,10 +13,10 @@ public class NCategoria {
     private int idCategoria;
     private String nombreCategoria;
     private String descripcion;
-    private DCategoria dCategoria;
+    private ICategoriaDatos dCategoria;
 
     public NCategoria(Context context) {
-        this.dCategoria = new DCategoria(context);
+        this.dCategoria = new CategoriaDatosProxy(context);
     }
 
     public NCategoria(int idCategoria, String nombreCategoria, String descripcion) {
